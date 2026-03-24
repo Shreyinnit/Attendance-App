@@ -1,0 +1,62 @@
+<%- include("partials/header", { title: "Mark Attendance", user, message }) %>
+<section class="card">
+  <h2>Mark Attendance</h2>
+  <form method="get" action="/attendance/mark" class="inline-form wrap">
+    <label>
+      Class / Division
+      <select name="classId" onchange="this.form.submit()">
+        <% classes.forEach((c) => { %>
+        <option value="<%= c.id %>" <%= selectedClassId === c.id ? "selected" : "" %>>
+          <%= c.name %> - <%= c.division %>
+        </option>
+        <% }) %>
+      </select>
+    </label>
+    <label>
+      Date
+      <input type="date" name="date" value="<%= selectedDate %>" onchange="this.form.submit()" />
+    </label>
+  </form>
+
+  <% if (!selectedClassId) { %>
+  <p class="muted">Add classes first.</p>
+  <% } else { %>
+  <form method="post" action="/attendance/mark">
+    <input type="hidden" name="classId" value="<%= selectedClassId %>" />
+    <input type="hidden" name="attendanceDate" value="<%= selectedDate %>" />
+
+    <table>
+      <thead>
+        <tr>
+          <th>Roll</th>
+          <th>Student</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (students.length === 0) { %>
+        <tr>
+          <td colspan="3">No active students in selected class.</td>
+        </tr>
+        <% } %>
+        <% students.forEach((s) => { %>
+        <tr>
+          <td><%= s.roll_number %></td>
+          <td><%= s.full_name %></td>
+          <td>
+            <div class="status-group">
+              <label><input type="radio" name="status_<%= s.id %>" value="Present" <%= s.status === "Present" ? "checked" : "" %> /> Present</label>
+              <label><input type="radio" name="status_<%= s.id %>" value="Absent" <%= s.status === "Absent" ? "checked" : "" %> /> Absent</label>
+              <label><input type="radio" name="status_<%= s.id %>" value="Late" <%= s.status === "Late" ? "checked" : "" %> /> Late</label>
+            </div>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <button class="btn" type="submit">Save Attendance</button>
+  </form>
+  <% } %>
+</section>
+<%- include("partials/footer") %>

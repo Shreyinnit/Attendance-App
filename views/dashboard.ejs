@@ -1,0 +1,38 @@
+<%- include("partials/header", { title: "Dashboard", user, message }) %>
+<section class="grid cards">
+  <article class="card stat">
+    <h2><%= stats.totalStudents %></h2>
+    <p>Active Students</p>
+  </article>
+  <article class="card stat">
+    <h2><%= stats.totalTeachers %></h2>
+    <p>Teachers</p>
+  </article>
+  <article class="card stat">
+    <h2><%= stats.totalClasses %></h2>
+    <p>Class/Divisions</p>
+  </article>
+  <article class="card stat">
+    <h2><%= stats.presentToday %></h2>
+    <p>Present Today</p>
+  </article>
+  <article class="card stat">
+    <h2><%= stats.absentToday %></h2>
+    <p>Absent Today</p>
+  </article>
+  <article class="card stat">
+    <h2><%= stats.lateToday %></h2>
+    <p>Late Today</p>
+  </article>
+</section>
+
+<section class="card">
+  <h3>Quick Actions</h3>
+  <div class="row gap-8 wrap">
+    <a class="btn" href="/attendance/mark?date=<%= today %>">Mark Today</a>
+    <a class="btn secondary" href="/attendance/history?date=<%= today %>">View Today's History</a>
+    <a class="btn secondary" href="/students">Manage Students</a>
+    <a class="btn secondary" href="/classes">Manage Classes</a>
+  </div>
+</section>
+<%- include("partials/footer") %>

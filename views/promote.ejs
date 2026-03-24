@@ -1,0 +1,33 @@
+<%- include("partials/header", { title: "Promote Students", user, message }) %>
+<section class="card narrow">
+  <h2>Promote Students to Next Class</h2>
+  <p class="muted">
+    This will move all active students from one class/division to another.
+  </p>
+  <form method="post" action="/promote" class="grid-form">
+    <label>
+      From Class / Division
+      <select name="fromClassId" required>
+        <option value="">Select source class</option>
+        <% classes.forEach((c) => { %>
+        <option value="<%= c.id %>"><%= c.name %> - <%= c.division %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>
+      To Class / Division
+      <select name="toClassId" required>
+        <option value="">Select target class</option>
+        <% classes.forEach((c) => { %>
+        <option value="<%= c.id %>"><%= c.name %> - <%= c.division %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <button class="btn" type="submit" onclick="return confirm('Promote all active students?');">
+      Promote Students
+    </button>
+  </form>
+</section>
+<%- include("partials/footer") %>

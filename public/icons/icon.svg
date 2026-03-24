@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Attendance App Icon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f7a5b"/>
+      <stop offset="100%" stop-color="#2cae82"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="url(#g)"/>
+  <rect x="108" y="126" width="296" height="260" rx="28" fill="#ffffff"/>
+  <rect x="108" y="126" width="296" height="62" rx="28" fill="#d8f2e8"/>
+  <circle cx="171" cy="157" r="14" fill="#1f7a5b"/>
+  <circle cx="256" cy="157" r="14" fill="#1f7a5b"/>
+  <circle cx="341" cy="157" r="14" fill="#1f7a5b"/>
+  <path d="M168 247l35 35 72-72" fill="none" stroke="#1f7a5b" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="168" y="313" width="176" height="18" rx="9" fill="#cde8dc"/>
+</svg>

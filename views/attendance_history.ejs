@@ -1,0 +1,47 @@
+<%- include("partials/header", { title: "Attendance History", user, message }) %>
+<section class="card">
+  <h2>Attendance History</h2>
+  <form method="get" action="/attendance/history" class="inline-form wrap">
+    <label>
+      Class / Division
+      <select name="classId" onchange="this.form.submit()">
+        <% classes.forEach((c) => { %>
+        <option value="<%= c.id %>" <%= selectedClassId === c.id ? "selected" : "" %>>
+          <%= c.name %> - <%= c.division %>
+        </option>
+        <% }) %>
+      </select>
+    </label>
+    <label>
+      Date
+      <input type="date" name="date" value="<%= selectedDate %>" onchange="this.form.submit()" />
+    </label>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Roll</th>
+        <th>Student</th>
+        <th>Status</th>
+        <th>Marked By</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (records.length === 0) { %>
+      <tr>
+        <td colspan="4">No students/records found.</td>
+      </tr>
+      <% } %>
+      <% records.forEach((r) => { %>
+      <tr>
+        <td><%= r.roll_number %></td>
+        <td><%= r.full_name %></td>
+        <td><%= r.status %></td>
+        <td><%= r.marked_by || "-" %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include("partials/footer") %>

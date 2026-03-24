@@ -1,0 +1,18 @@
+<%- include("partials/header", { title: "Login", user: null, message }) %>
+<section class="card narrow">
+  <h1>Teacher Login</h1>
+  <p class="muted">Sign in with your personal teacher account.</p>
+  <form method="post" action="/login" class="grid-form">
+    <label>
+      Username
+      <input type="text" name="username" required />
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" required />
+    </label>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p class="muted small">Default admin: admin / admin123</p>
+</section>
+<%- include("partials/footer") %>

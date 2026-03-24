@@ -1,0 +1,5 @@
+node_modules/
+attendance.db
+.env
+android/local.properties
+android/.gradle/

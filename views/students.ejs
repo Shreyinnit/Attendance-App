@@ -1,0 +1,78 @@
+<%- include("partials/header", { title: "Students", user, message }) %>
+<section class="grid two">
+  <article class="card">
+    <h2>Add Student</h2>
+    <form method="post" action="/students" class="grid-form">
+      <label>
+        Full Name
+        <input type="text" name="fullName" required />
+      </label>
+      <label>
+        Roll Number
+        <input type="number" min="1" name="rollNumber" required />
+      </label>
+      <label>
+        Class / Division
+        <select name="classId" required>
+          <option value="">Select class</option>
+          <% classes.forEach((c) => { %>
+          <option value="<%= c.id %>" <%= selectedClassId === c.id ? "selected" : "" %>>
+            <%= c.name %> - <%= c.division %>
+          </option>
+          <% }) %>
+        </select>
+      </label>
+      <button class="btn" type="submit">Add Student</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>Student List</h2>
+    <form method="get" action="/students" class="inline-form">
+      <label>
+        Filter by Class
+        <select name="classId" onchange="this.form.submit()">
+          <% classes.forEach((c) => { %>
+          <option value="<%= c.id %>" <%= selectedClassId === c.id ? "selected" : "" %>>
+            <%= c.name %> - <%= c.division %>
+          </option>
+          <% }) %>
+        </select>
+      </label>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Roll</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (students.length === 0) { %>
+        <tr>
+          <td colspan="4">No students in this class yet.</td>
+        </tr>
+        <% } %>
+        <% students.forEach((s) => { %>
+        <tr>
+          <td><%= s.roll_number %></td>
+          <td><%= s.full_name %></td>
+          <td><%= s.is_active ? "Active" : "Inactive" %></td>
+          <td>
+            <% if (s.is_active) { %>
+            <form method="post" action="/students/<%= s.id %>/delete" onsubmit="return confirm('Mark student inactive?');">
+              <input type="hidden" name="classId" value="<%= selectedClassId %>" />
+              <button class="btn danger" type="submit">Remove</button>
+            </form>
+            <% } %>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </article>
+</section>
+<%- include("partials/footer") %>

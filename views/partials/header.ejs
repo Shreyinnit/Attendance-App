@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f7a5b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Attendance" />
+    <title><%= title %> | Attendance App</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container row between center">
+        <a href="/" class="brand">Attendance App</a>
+        <% if (user) { %>
+        <nav class="row nav-links">
+          <a href="/">Dashboard</a>
+          <a href="/classes">Classes</a>
+          <a href="/students">Students</a>
+          <a href="/attendance/mark">Mark Attendance</a>
+          <a href="/attendance/history">History</a>
+          <a href="/promote">Promote</a>
+          <% if (user.role === "admin") { %>
+          <a href="/teachers">Teachers</a>
+          <% } %>
+        </nav>
+        <div class="row center gap-8">
+          <span class="user-chip"><%= user.fullName %> (<%= user.role %>)</span>
+          <form method="post" action="/logout">
+            <button class="btn ghost" type="submit">Logout</button>
+          </form>
+        </div>
+        <% } %>
+      </div>
+    </header>
+    <main class="container page">
+      <% if (message) { %>
+      <div class="alert <%= message.type === 'success' ? 'alert-success' : 'alert-error' %>">
+        <%= message.text %>
+      </div>
+      <% } %>
+      <div id="install-banner" class="install-banner hidden">
+        <span>Install this app on your phone for quick access.</span>
+        <button id="install-btn" class="btn" type="button">Install</button>
+      </div>
+      <script src="/pwa.js" defer></script>

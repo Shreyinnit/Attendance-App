@@ -1,0 +1,51 @@
+<%- include("partials/header", { title: "Classes", user, message }) %>
+<section class="grid two">
+  <article class="card">
+    <h2>Add Class / Division</h2>
+    <form method="post" action="/classes" class="grid-form">
+      <label>
+        Class Name
+        <input type="text" name="name" placeholder="e.g. 5" required />
+      </label>
+      <label>
+        Division
+        <input type="text" name="division" placeholder="e.g. A" required />
+      </label>
+      <button class="btn" type="submit">Add Class</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>Existing Classes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Class</th>
+          <th>Division</th>
+          <th>Active Students</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (classes.length === 0) { %>
+        <tr>
+          <td colspan="4">No classes added yet.</td>
+        </tr>
+        <% } %>
+        <% classes.forEach((c) => { %>
+        <tr>
+          <td><%= c.name %></td>
+          <td><%= c.division %></td>
+          <td><%= c.student_count %></td>
+          <td>
+            <form method="post" action="/classes/<%= c.id %>/delete" onsubmit="return confirm('Delete this class?');">
+              <button class="btn danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </article>
+</section>
+<%- include("partials/footer") %>
